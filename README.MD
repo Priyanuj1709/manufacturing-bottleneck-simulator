@@ -5,7 +5,6 @@ MSc Artificial Intelligence dissertation, University of York (2025): *Finding Bo
 A Python tool that simulates a factory production line, finds the bottlenecks, and uses a
 **genetic algorithm** to search for better layouts. Inspired by the game Factorio.
 
-![Utilisation per machine over time](docs/utilisation.png)
 
 ## What it does
 
