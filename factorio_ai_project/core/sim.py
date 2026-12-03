@@ -56,8 +56,9 @@ class Assembler:
         # logs pushed by outer loop
 
 def run(layout, ticks=300, seed=0):
-    import random
-    random.seed(seed)
+    assemblers = {a["name"]: Assembler(a["name"], a["process_time"], a["power_required"], a.get("batch",1))
+                  for a in layout["assemblers"]}
+    connections = [(e[0], e[1]) for e in layout["connections"]]
     assemblers = {a["name"]: Assembler(a["name"], a["process_time"], a["power_required"], a.get("batch",1))
                   for a in layout["assemblers"]}
     connections = [(e[0], e[1]) for e in layout["connections"]]

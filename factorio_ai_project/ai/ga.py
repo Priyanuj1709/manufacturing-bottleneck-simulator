@@ -2,6 +2,7 @@ import copy, random
 from ..core.sim import run
 import csv
 import os
+import json
 from factorio_ai_project.io.viz_summary import summarize_crossover_results
 
 def mutate_edges(edges, nodes, p_add=0.3, p_del=0.3):
@@ -48,7 +49,9 @@ def crossover_edges(p1, p2, method):
     else:
         raise ValueError(f"Unknown crossover method: {method}")
 
-def optimize(layout, generations=15, pop=12, ticks=300, elite=2, crossover_type="one_point", log_prefix="ga_log"):
+def optimize(layout, generations=15, pop=12, ticks=300, elite=2, crossover_type="one_point", log_prefix="ga_log", seed=None):
+    if seed is not None:
+        random.seed(seed)   # seed ONCE per GA run, so results can be repeated
     base = copy.deepcopy(layout)
     nodes = [a["name"] for a in base["assemblers"]]
     population = [copy.deepcopy(base["connections"]) for _ in range(pop)]
@@ -79,7 +82,13 @@ def optimize(layout, generations=15, pop=12, ticks=300, elite=2, crossover_type=
         writer = csv.writer(f)
         writer.writerow(["generation", "best_score"])
         writer.writerows(history)
-
+        
+    best_layout = copy.deepcopy(layout)
+    best_layout["name"] = f"{layout['name']}_ga_best_{crossover_type}"
+    best_layout["connections"] = scored[0][1]
+    with open(f"ga_best_{crossover_type}.json", "w") as f:
+        json.dump(best_layout, f, indent=2)
+        
 from factorio_ai_project.io.viz_summary import summarize_crossover_results
 
 def run_all_crossovers(layout, generations=15, pop=12, ticks=300, elite=2):
