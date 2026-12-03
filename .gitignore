@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Files the program generates when you run it
+outputs/
+ga_log_*.csv
+ga_log_comparison.png
+ga_summary.csv
+paths_log.txt
