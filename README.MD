@@ -62,4 +62,4 @@ custom_layout.json   example 9-machine layout
 - The fitness function can reward removing connections, so evolved layouts should be checked
   for whether they still make sense as a production line.
 
-![Queue length per machine over time](docs/queue-length.png)
+
